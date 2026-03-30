@@ -31,7 +31,6 @@ const MasterSetup = () => {
     { id: 'academic-year', name: 'Academic Year' },
   ];
 
-  // Load dropdown references
   useEffect(() => {
     const fetchDropdowns = async () => {
       try {
@@ -44,7 +43,6 @@ const MasterSetup = () => {
     fetchDropdowns();
   }, []);
 
-  // Cascade Campus when Inst changes
   useEffect(() => {
     if (selectedInst) {
       masterAPI.getCampuses({ institution: selectedInst }).then(res => setCampusOptions(res.data.data || [])).catch(console.error);
@@ -53,7 +51,6 @@ const MasterSetup = () => {
     }
   }, [selectedInst]);
 
-  // Cascade Dept when Campus changes
   useEffect(() => {
     if (selectedCampus) {
       masterAPI.getDepartments({ campus: selectedCampus }).then(res => setDeptOptions(res.data.data || [])).catch(console.error);

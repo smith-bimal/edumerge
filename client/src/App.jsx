@@ -11,7 +11,7 @@ import { useEffect } from 'react';
 
 const RoleRoute = ({ children, allowedRoles }) => {
   const { role } = useAuth();
-  const safeRole = role || 'admin'; // fallback
+  const safeRole = role || 'admin';
   
   if (!allowedRoles.includes(safeRole)) {
     return <Navigate to="/dashboard" replace />;
@@ -34,9 +34,7 @@ function App() {
     <Routes>
       <Route path="/login" element={<Login />} />
       
-      {/* Protected Routes enclosed in Layout */}
       <Route path="/" element={<Layout />}>
-        {/* Redirect root to dashboard */}
         <Route index element={<Navigate to="/dashboard" replace />} />
         
         <Route path="dashboard" element={<Dashboard />} />
@@ -54,7 +52,6 @@ function App() {
         <Route path="admissions" element={<Admissions />} />
       </Route>
 
-      {/* Fallback route */}
       <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </Routes>
   );

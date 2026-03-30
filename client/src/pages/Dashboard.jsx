@@ -102,10 +102,9 @@ const Dashboard = () => {
       {/* Main Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
         
-        {/* Bar Chart Canvas - Taking up 2/3 of space logically */}
         <div className="bg-white shadow-sm border border-gray-100 rounded-xl p-6 lg:col-span-2">
           <h2 className="text-base font-semibold text-gray-900 mb-6 flex items-center">
-             <i className="ri-bar-chart-box-line text-blue-500 mr-2 text-lg"></i> Intake vs Filled (Program-wise)
+            <i className="ri-bar-chart-box-line text-blue-500 mr-2 text-lg"></i> Intake vs Filled (Program-wise)
           </h2>
           <ProgramBarChart data={programData} />
         </div>
