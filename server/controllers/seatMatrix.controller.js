@@ -103,7 +103,7 @@ const getAvailableSeatsPerQuota = async (req, res) => {
 };
 
 const updateSeatMatrix = async (req, res) => {
-    res.status(200).json({ success: true, message: 'Not Implemented' });
+    res.status(200).json({ success: true, message: 'updateSeatMatrix' });
 };
 
 const deleteSeatMatrix = async (req, res) => {
